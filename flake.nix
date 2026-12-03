@@ -67,6 +67,23 @@
         '';
       };
 
+      nixosModules = {
+        flatShell = { lib, config, ... }: {
+          options.services.flatShell.enable = lib.mkEnableOption "";
+          config = lib.mkIf config.services.flatShell.enable {
+            systemd.user.services.flatShell = {
+              Unit.Description = "flatShell desktop shell";
+              Service = {
+                ExecStart = "${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.default}";
+                Restart = "on-failure";
+              };
+              Install.WantedBy = [ "graphical-session.target" ];
+            };
+          };
+        };
+        default = self.nixosModules.flatShell;
+      };
+
       devShells.${system} = {
         default = pkgs.mkShell {
           buildInputs = [

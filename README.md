@@ -10,7 +10,7 @@ The dark mode and accent colors follow what is set in `dconf`. If you have gnome
 use something like `dconf-editor` or `gsettings`
 
 ## Nix
-The project is packaged for nix. You can run the shell with `nix run github:anewdi/flatShell`.
+The project is packaged for nix (x86_64-linux). You can run the shell with `nix run github:anewdi/flatShell`.
 NOTE: Independent programs(`wf-recorder`, `jq`, etc) are included, but you must ensure that the required *services* are avaliable(`networkmanager`, `bluez`, `wireplumber`, etc).
 
 To use it in your system you should first add it to your `flake.nix`, for example: 
@@ -46,24 +46,16 @@ To use it in your system you should first add it to your `flake.nix`, for exampl
   };
 }
 ```
-Then you can either add it to your packages or setup a systemd service: 
+Then you can add it as a package and/or import+enable the module:
 ```
 { inputs, pkgs, ... }:
 {
   #Just add package
   home.packages = [inputs.flatShell.packages.${pkgs.stdenv.hostPlatform.system}.default];
 
-  #Systemd service
-  systemd.user.services.flatShell = {
-    Unit = {
-      Description = "flatShell service";
-    };
-    Service = {
-      ExecStart = "${lib.getExe inputs.flatShell.packages.${pkgs.stdenv.hostPlatform.system}.default}";
-      Restart = "on-failure";
-    };
-    Install.WantedBy = [ "graphical-session.target" ];
-  };
+  #Sets up user systemd service
+  import = [ inputs.flatshell.nixosModules.default ];
+  services.flatShell.enable = true;
 }
 ```
 
