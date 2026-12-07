@@ -23,6 +23,7 @@
         mpris
         astal4
         pkgs.libadwaita
+        pkgs.dejavu_fonts
       ];
     in
     {

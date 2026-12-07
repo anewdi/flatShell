@@ -70,6 +70,7 @@ Below is a list of requirements for the specific widgets/functions to work as in
 * Sound: `wireplumber` as audio backend on system
 * Powerprofiles: `power-profiles-daemon`
 * Nightlight: Should work with (stop/start/status) any systemd user service named "nightlight". Obviously you can also change this in the code.
+* Font: Dejavu fonts
 
 This will also be enough if you use `ags` with the homeManager module or decide to use the `devShell` defined in this repo.
 
