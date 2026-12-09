@@ -47,7 +47,7 @@ const mplayer = (player: Mpris.Player) => (
               iconName={createBinding(
                 player,
                 "entry",
-              )((e) => (e == "zen" ? "firefox-symbolic" : e + "-symbolic"))}
+              )((e) => (e == "zen" ? "firefox-symbolic" : e == "spotifast" ? "spotify-symbolic" : e + "-symbolic"))}
             />
           </box>
           <box>
@@ -105,7 +105,7 @@ const mplayer = (player: Mpris.Player) => (
 const players: Accessor<Mpris.Player[]> = createBinding(
   mpris,
   "players",
-)((ps) => ps.filter((p) => p.title != ""))
+)((ps: Mpris.Player[]) => ps.filter((p) => p.title != "" && p.artist != ""))
 const visible = players((p) => p.length > 0)
 
 export const mediaplayer = (showWhenNotPlaying: boolean = false) => (
